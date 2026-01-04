@@ -1,0 +1,37 @@
+name: in_session
+
+preprocessed_file: "dump/preprocessed_target_data.pkl"
+features_file: "dump/features_online.pkl"
+
+pretrained_mtl_model: dump/trained_models/mtl/mtl_weights.pth
+tl_model_output: "dump/trained_models/tl_in_session"
+
+# pooled params
+k_shots: 4               
+pooled_epochs: 1 #150    
+early_stop_patience: 5
+
+n_runs: 1
+seed_start: 42
+calib_epochs: 10
+calib_lr: 5e-4
+batch_size: 64
+lr: 1e-4
+epochs: 1
+weight_decay: 0.001
+
+init_from_scratch: false
+freeze_backbone: false
+freeze_until_layer: null
+
+backbone_lr: 1e-5
+head_lr: 1e-3
+
+model:
+  n_outputs: 2
+  n_clusters_pretrained: 3
+
+head_hidden_dim: 128
+head_dropout: 0.5
+
+val_fraction: 0.1

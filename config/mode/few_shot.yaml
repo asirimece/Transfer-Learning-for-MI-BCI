@@ -1,0 +1,33 @@
+name: few_shot
+
+pretrained_mtl_model: dump/trained_models/mtl/mtl_weights.pth
+tl_model_output: "dump/trained_models/tl_fewshot"
+
+augment: false
+use_clusters: true
+
+init_from_scratch: false
+freeze_backbone: false
+freeze_until_layer: null
+
+k_shots: 4
+pooled_epochs: 1 #150     # pooled training phase
+early_stop_patience: 5
+
+n_runs: 1
+seed_start: 42
+epochs: 1
+lr: 1e-4
+weight_decay: 0.001
+batch_size: 64
+
+backbone_lr: 1e-5
+head_lr: 1e-3
+
+model:
+  n_outputs: 2
+  n_clusters_pretrained: 3
+head_hidden_dim: 128
+head_dropout: 0.5
+
+val_fraction: 0.1

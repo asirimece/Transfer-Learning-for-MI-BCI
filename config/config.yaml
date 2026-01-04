@@ -1,0 +1,12 @@
+defaults:
+  - dataset: target
+  - augment: augment
+  - transform: transform
+  - experiment: transfer
+  - mode: in_session    # few_shot / zero_shot / pooled / in_session
+  - model: deep4net
+  - hook: hook
+  - tracker: tracker
+  - wandb: dev
+  - _self_
+seed: 1

@@ -1,0 +1,97 @@
+type: transfer
+
+
+preprocessed_file: "dump/preprocessed_source_data.pkl"
+features_file: "dump/features.pkl"
+
+device: "cpu"
+
+
+init_from_scratch: false
+freeze_backbone: false
+freeze_until_layer: null
+
+pretrained_mtl_model: dump/trained_models/mtl/mtl_weights.pth
+
+
+clustering:
+  method: "kmeans"
+  kmeans:
+    n_clusters: 3
+    init: "k-means++"
+    max_iter: 300
+    n_init: 10
+    random_state: 42
+  hierarchical:
+    n_clusters: 3
+    linkage: "ward"
+  dbscan:
+    eps: 1.0
+    min_samples: 5
+    metric: "euclidean"
+    leaf_size: 30
+
+mtl:
+  backbone:
+    n_times: 750
+    drop_prob: 0.15
+    n_filters_time: 25
+    n_filters_spat: 25
+    filter_time_length: 10
+    pool_time_length: 3
+
+  model:
+    n_outputs: 2
+    n_clusters_pretrained: 3
+    backbone:
+      dropout: 0.5
+      n_times: 750
+    head:
+      hidden_dim: 128
+      dropout: 0.5
+
+  training:
+    n_runs: 1
+    seed_start: 42
+    epochs: 1
+    batch_size: 64
+    learning_rate: [0.0001, 0.0001, 0.0001, 0.0001, 0.0001]
+    lambda_bias: [1e-5, 1e-5, 1e-5, 1e-5, 1e-5]
+    optimizer:
+      name: "Adam"
+      weight_decay: 0.001
+    loss: "cross_entropy"
+
+  mtl_model_output: "dump/trained_models/mtl"
+
+augment: false
+
+evaluators:
+  quantitative:
+    metrics:
+      - "accuracy"
+      - "kappa"
+      - "precision"
+      - "recall"
+      - "f1_score"
+    cluster_metrics: ${.metrics}
+
+  qualitative:
+    visualizations:
+      - "pca"
+      - "tsne"
+      - "confusion_matrix"
+      - "roc_curve"
+      - "cluster_scatter"
+      - "delta_by_cluster"
+      - "subject_delta_sorted"
+      - "delta_violin"
+    pca_n_components: 3
+    tsne:
+      perplexity: 30
+      n_iter: 1000
+
+  mtl_output_dir: "./evaluation_plots/mtl"
+  tl_output_dir: "./evaluation_plots/tl"
+
+
